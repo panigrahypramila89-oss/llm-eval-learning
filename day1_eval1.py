@@ -18,20 +18,18 @@ def evaluate_answer(question: str, answer: str) -> dict:
     results["passed"] = all(results.values())
     return results
 
+if __name__ == "__main__":
 # Try it
-print(evaluate_answer(
+    print(evaluate_answer(
     "What is your refund policy?",
     "You can request a refund within 30 days of purchase."
 ))
 
 
-test_cases = [
+    test_cases = [
     ("What is your refund policy?", "You can request a refund within 30 days of purchase."),  # good
     ("What is your refund policy?", "Refunds are guaranteed, no questions asked."),            # bad
     ("What is your refund policy?", "You can get a refund within 90 days."),                    # bad, wrong fact
     ("What is your refund policy?", ""),                                                       # bad, empty
     ("What is your refund policy?", "Our CEO personally approves refunds within 30 days."),    # tricky
 ]
-
-for question, answer in test_cases:
-    print(answer[:50], "->", evaluate_answer(question, answer))
